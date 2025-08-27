@@ -1,0 +1,89 @@
+.private-products {
+    height: calc(100vh - 5rem);
+    padding: 2rem 3rem;
+    display: grid;
+    grid-template-areas: 'title title' 'form table';
+    grid-template-columns: 450px 1fr;
+    overflow-y: auto;
+    /* el scroll vive aquí */
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #000;
+        border-radius: 10px;
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #000, #333);
+        transform: scaleX(1.4);
+    }
+
+    &__title {
+        grid-area: title;
+        margin-bottom: .5rem;
+        font-weight: 300;
+    }
+
+    &__form {
+        margin-top: 0;
+        margin-left: 0;
+        grid-area: form;
+    }
+
+    &__table {
+        grid-area: table;
+    }
+}
+
+.success-message {
+    color: #2ecc71;
+    margin-top: 0.5rem;
+}
+
+.error-message {
+    color: #e74c3c;
+    margin-top: 0.5rem;
+}
+
+.btn-submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Estilos de Quill para dark mode */
+.form-builder .ql-container {
+    min-height: 150px;
+    border-radius: 8px;
+    background: #111;
+    /* Fondo oscuro */
+    color: #fff;
+    /* Texto blanco */
+}
+
+.form-builder .ql-editor {
+    color: #fff;
+    /* Texto dentro del editor en blanco */
+    background: #111;
+    /* Fondo oscuro */
+}
+
+.form-builder .ql-toolbar {
+    background: #fff;
+    /* Fondo de la barra de herramientas */
+    border: 1px solid #333;
+}
+
+.form-builder .ql-toolbar button svg {
+    fill: #fff;
+    /* Iconos de botones en blanco */
+}

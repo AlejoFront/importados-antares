@@ -1,0 +1,60 @@
+.item-menu {
+    position: relative;
+    width: 11rem;
+    padding: .5rem;
+    display: flex;
+    align-items: center;
+    justify-content: start;
+
+    cursor: pointer;
+
+    &:hover {
+        background-color: #333;
+        color: #fff;
+    }
+
+    &--sm {
+        width: 3rem;
+        justify-content: center;
+    }
+
+    &__icon {
+        font-size: 1.5rem;
+    }
+
+    &__label--sm {
+        position: absolute;
+        left: -14rem;
+        top: 50%;
+        transform: translateY(-50%);
+        padding: 0 .5rem;
+        white-space: nowrap;
+        opacity: 1;
+        transition: opacity .3s ease;
+        background: #333;
+        color: #fff;
+        border-radius: 1rem 0 0 1rem;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: -.75rem;
+            transform: translateY(-50%);
+            border-width: 7px;
+            border-style: solid;
+            border-color: transparent #333 transparent transparent;
+        }
+    }
+
+    &:hover .item-menu__label--sm {
+        cursor: pointer;
+        left: 4rem;
+        opacity: 1;
+    }
+}
+
+.active {
+    background-color: #333;
+    color: #fff;
+}

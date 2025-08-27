@@ -1,0 +1,64 @@
+.layout {
+    &__container {
+        width: 100vw;
+        height: 100vh;
+        display: grid;
+        grid-template-areas: 'header header' 'aside body';
+        grid-template-rows: 5rem 1fr;
+        grid-template-columns: 3rem 1fr; //3
+
+        &--xl {
+            grid-template-columns: 11rem 1fr;
+        }
+
+        &--no_aside {
+            grid-template-areas: 'header header' 'body body';
+        }
+
+    }
+
+    &__header {
+        grid-area: header;
+        width: 100vw;
+        height: 5rem;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+        display: flex;
+        justify-content: center;
+
+        &__figure {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            vertical-align: middle;
+            width: 7rem;
+            height: 5rem;
+        }
+
+        &__img {
+            width: 100%;
+            height: 3.2rem;
+        }
+    }
+
+    &__aside {
+        grid-area: aside;
+        height: calc(100vh - 5rem);
+        box-shadow: 2px 0 6px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding-top: 1rem;
+    }
+
+    &__dashboard {
+        grid-area: body;
+    }
+}
+
+.hover {
+    cursor: pointer;
+}
+
+.mb-3 {
+    margin-bottom: 3rem;
+}

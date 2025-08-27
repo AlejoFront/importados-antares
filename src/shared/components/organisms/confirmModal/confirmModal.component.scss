@@ -1,0 +1,105 @@
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.7); // fondo oscuro transparente
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #111; // fondo similar al thead de tu tabla
+    color: #fff;
+    border: 1px solid #3d3d3d;
+    border-radius: 10px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 90%;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    animation: fadeIn 0.2s ease-in-out;
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.modal-message {
+    font-size: 0.95rem;
+    color: #bbb;
+    margin-bottom: 1.5rem;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+
+    button {
+        border: none;
+        padding: 0.6rem 1.2rem;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
+
+    .btn-cancel {
+        background: #333;
+        color: #fff;
+
+        &:hover {
+            background: #555;
+        }
+    }
+
+    .btn-confirm {
+        background: #b91c1c;
+        color: #fff;
+
+        &:hover {
+            background: #dc2626;
+        }
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.modal-icon {
+    margin-bottom: 1rem;
+
+    &.success {
+        color: #2ecc71; // verde éxito
+    }
+
+    &.error {
+        color: #e74c3c; // rojo error
+    }
+}
+
+.spin {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

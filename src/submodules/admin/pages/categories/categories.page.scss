@@ -1,0 +1,37 @@
+.categories {
+    padding: 2rem 3rem;
+    display: grid;
+    grid-template-areas: 'title title' 'form table';
+    grid-template-columns: 300px 1fr;
+
+    &__title {
+        grid-area: title;
+        margin-bottom: .5rem;
+        font-weight: 300;
+    }
+
+    &__form {
+        margin-top: 0;
+        margin-left: 0;
+        grid-area: form;
+    }
+
+    &__table {
+        grid-area: table;
+    }
+}
+
+.success-message {
+    color: #2ecc71;
+    margin-top: 0.5rem;
+}
+
+.error-message {
+    color: #e74c3c;
+    margin-top: 0.5rem;
+}
+
+.btn-submit[disabled] {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
