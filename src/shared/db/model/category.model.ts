@@ -11,3 +11,8 @@ export interface IMenuGroup {
     name: "private" | "public";
     options: ICategory[];
 }
+
+export interface CategoryOption {
+    label: string;
+    value: string;
+}

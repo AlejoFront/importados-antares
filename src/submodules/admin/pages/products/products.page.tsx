@@ -1,7 +1,7 @@
 import { useProducts } from 'submodules/admin/hooks';
 import { FormBuilder, Table, Text, ConfirmModal } from 'shared/components';
 import { Layout } from 'shared/components/templates';
-import { ICategory } from 'shared/db/model'
+import { IProduct } from 'shared/db/model'
 
 import './products.page.scss';
 export const Products = () => {
@@ -9,15 +9,16 @@ export const Products = () => {
   const {
     handleProduct,
     categories,
-    onDeleteCategoryById,
-    setEditCategory,
-    editCategory,
+    products,
+    onDeleteProductById,
+    setEditProduct,
+    editProduct,
     isEdit,
     setIsEdit,
-    categoryRowId,
-    setCategoryRowId,
-    categoryToDelete,
-    setCategoryToDelete,
+    productRowId,
+    setProductRowId,
+    productToDelete,
+    setProductToDelete,
     loadingDelete,
     setLoadingDelete,
     successDelete,
@@ -34,7 +35,7 @@ export const Products = () => {
           className='private-products__form'
           submitText={isEdit ? 'Actualizar Producto' : 'Agregar Producto'}
           onSubmit={handleProduct}
-          initialData={editCategory || {}}
+          initialData={editProduct || {}}
           fields={[
             { name: "name", label: "Nombre", type: "text", required: true, placeholder: "Ej: Sillas" },
             {
@@ -50,29 +51,30 @@ export const Products = () => {
         />
         <Table
           className='private-products__table'
-          data={categories as (ICategory & { id: string })[]}
+          data={products as (IProduct & { id: string })[]}
           columns={[
             { key: "name", header: "Nombre" },
             // { key: "description", header: "Descripción" },
             // { key: "price", header: "Precio" },
             // { key: "inventory", header: "Disponibles" },
           ]}
+          isLoading={false}
           isEdit={isEdit}
           setIsEdit={setIsEdit}
-          editRowId={categoryRowId}
-          setEditRowId={setCategoryRowId}
-          onEdit={(row) => setEditCategory(row)}
-          onCancelEdit={() => setEditCategory(undefined)}
-          onDelete={(row) => setCategoryToDelete(row)}
+          editRowId={productRowId}
+          setEditRowId={setProductRowId}
+          onEdit={(row) => setEditProduct(row)}
+          onCancelEdit={() => setEditProduct(undefined)}
+          onDelete={(row) => setProductToDelete(row)}
         />
-        {categoryToDelete && (
+        {productToDelete && (
           <ConfirmModal
             title="Eliminar"
-            message={`¿Seguro que deseas eliminar "${categoryToDelete.name}"?`}
+            message={`¿Seguro que deseas eliminar "${productToDelete.name}"?`}
             onCancel={() => {
               if (!loadingDelete) {
                 setErrorDelete(null);
-                setCategoryToDelete(null);
+                setProductToDelete(null);
               }
             }}
             loading={loadingDelete}
@@ -81,18 +83,18 @@ export const Products = () => {
             onConfirm={async () => {
               setLoadingDelete(true);
               setErrorDelete(null);
-              onDeleteCategoryById(categoryToDelete)
+              onDeleteProductById(productToDelete)
                 .then(() => {
                   setLoadingDelete(false);
                   setSuccessDelete(true);
                   setTimeout(() => {
                     setSuccessDelete(false);
-                    setCategoryToDelete(null);
+                    setProductToDelete(null);
                   }, 2000);
                 })
                 .catch(() => {
                   setLoadingDelete(false);
-                  setCategoryToDelete(null);
+                  setProductToDelete(null);
                 })
             }}
           />

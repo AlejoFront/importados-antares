@@ -1,44 +1,43 @@
 import { useEffect, useState } from 'react';
 import { useAppSelector, useAppDispatch } from 'store/hooks';
-import { selectCategoriesInfo, addCategoryReducer, updateCategoryByIdReducer, deleteCategoryByIdReducer } from 'store/slices';
-import { ICategory } from 'shared/db/model';
-import { addNewCategory, updateCategoryById, deleteCategoryById } from 'shared/db';
+import { selectProductsInfo, selectCategoriesInfo, addProductReducer, updateProductByIdReducer, deleteProductByIdReducer } from 'store/slices';
+import { IProduct } from 'shared/db/model';
+import { addNewProduct, updateProductById, deleteProductById } from 'shared/db';
 
 export const useProducts = () => {
     const dispatch = useAppDispatch();
     const [isEdit, setIsEdit] = useState<boolean>(false);
-    const [categoryRowId, setCategoryRowId] = useState<string | number | null>(null);
-    const [categoryToDelete, setCategoryToDelete] = useState<ICategory | null>(null);
+    const [productRowId, setProductRowId] = useState<string | number | null>(null);
+    const [productToDelete, setProductToDelete] = useState<IProduct | null>(null);
     const [loadingDelete, setLoadingDelete] = useState(false);
     const [successDelete, setSuccessDelete] = useState(false);
     const [errorDelete, setErrorDelete] = useState<string | null>(null);
 
-    const [editCategory, setEditCategory] = useState<ICategory>();
+    const [editProduct, setEditProduct] = useState<IProduct>();
     const categories = useAppSelector(selectCategoriesInfo) || [];
+    const products = useAppSelector(selectProductsInfo) || [];
 
     const handleProduct = async (data: any) => {
-        console.log(data)
-        return;
         if (isEdit) {
-            await updateCategoryById(data.id!, data)
-            dispatch(updateCategoryByIdReducer({ id: data.id!, ...data }));
+            await updateProductById(data.id!, data)
+            dispatch(updateProductByIdReducer({ id: data.id!, ...data }));
             setIsEdit(false);
-            setEditCategory(undefined);
+            setEditProduct(undefined);
             return;
         }
-        await onAddCategory(data);
+        await onAddProduct(data);
     };
 
-    const onAddCategory = async (data: ICategory) => {
-        const { id } = await addNewCategory(data);
-        dispatch(addCategoryReducer({ ...data, id }));
+    const onAddProduct = async (data: IProduct) => {
+        const { id } = await addNewProduct(data);
+        dispatch(addProductReducer({ ...data, id }));
     }
 
 
-    const onDeleteCategoryById = async (category: ICategory) => {
-        if (!editCategory) {
-            await deleteCategoryById(category.id!);
-            dispatch(deleteCategoryByIdReducer(category.id!));
+    const onDeleteProductById = async (category: IProduct) => {
+        if (!editProduct) {
+            await deleteProductById(category.id!);
+            dispatch(deleteProductByIdReducer(category.id!));
             return;
         }
     }
@@ -47,17 +46,18 @@ export const useProducts = () => {
     return {
         dispatch,
         categories,
+        products,
         handleProduct,
-        editCategory,
-        setEditCategory,
-        deleteCategoryById,
+        editProduct,
+        setEditProduct,
+        deleteProductById,
         setIsEdit,
         isEdit,
-        onDeleteCategoryById,
-        categoryRowId,
-        setCategoryRowId,
-        categoryToDelete,
-        setCategoryToDelete,
+        onDeleteProductById,
+        productRowId,
+        setProductRowId,
+        productToDelete,
+        setProductToDelete,
         loadingDelete,
         setLoadingDelete,
         successDelete,

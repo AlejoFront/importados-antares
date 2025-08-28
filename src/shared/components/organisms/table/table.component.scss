@@ -103,11 +103,27 @@
         flex: 1;
 
         &:before {
-            display: none; // ocultar label si no hace falta
+            display: none;
         }
     }
 
     .custom-table .actions {
         flex: 0 0 auto;
+    }
+}
+
+.loading-cell {
+    text-align: center;
+    vertical-align: middle;
+
+    .icon-spin {
+        animation: spin 1s linear infinite;
+        color: #fff;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
     }
 }

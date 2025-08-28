@@ -1,5 +1,5 @@
 import { FC } from 'react';
-import { Check, Pencil, Trash2 } from 'lucide-react';
+import { Check, Pencil, Trash2, Loader2 } from 'lucide-react';
 import './table.component.scss';
 interface Column<T> {
     key: keyof T;
@@ -13,6 +13,7 @@ interface TableProps<T> {
     onDelete?: (row: T) => void;
     className?: string;
     isEdit: boolean;
+    isLoading: boolean;
     setIsEdit: any;
     editRowId?: string | number | null;
     setEditRowId?: (id: string | number | null) => void;
@@ -28,7 +29,8 @@ export const Table = <T extends { id: string | number }>({
     setIsEdit,
     editRowId,
     setEditRowId,
-    onCancelEdit
+    onCancelEdit,
+    isLoading
 }: TableProps<T>) => {
     return (
         <div className={`table-container ${className ? className : ''}`}>
@@ -42,55 +44,63 @@ export const Table = <T extends { id: string | number }>({
                     </tr>
                 </thead>
                 <tbody>
-                    {data.length === 0 ? (
-                        <tr>
-                            <td colSpan={columns.length + 1} className="no-data">
-                                No hay datos disponibles
-                            </td>
-                        </tr>
-                    ) : (
-                        data.map((row) => (
-                            <tr key={row.id}>
-                                {columns.map((col) => (
-                                    <td key={col.key as string}>{String(row[col.key])}</td>
-                                ))}
-                                <td className="actions">
-
-                                    {onEdit && (
-                                        <button
-                                            className="btn-edit"
-                                            onClick={() => {
-                                                if (isEdit && editRowId === row.id) {
-                                                    setIsEdit(false);
-                                                    setEditRowId?.(null);
-                                                    onCancelEdit?.();
-                                                    return;
-                                                }
-                                                setIsEdit(true);
-                                                setEditRowId?.(row.id);
-                                                onEdit(row);
-                                            }}
-                                            disabled={isEdit && editRowId !== row.id}
-                                        >
-                                            {editRowId === row.id && isEdit ? (
-                                                <Check size={16} />
-                                            ) : (
-                                                <Pencil size={16} />
-                                            )}
-                                        </button>
-                                    )}
-                                    {onDelete && (
-                                        <button
-                                            className="btn-delete"
-                                            onClick={() => onDelete(row)}
-                                        >
-                                            <Trash2 size={16} />
-                                        </button>
-                                    )}
+                    {
+                        isLoading ? (
+                            <tr>
+                                <td colSpan={columns.length + 1} className="loading-cell">
+                                    <Loader2 className="icon-spin" size={24} />
                                 </td>
                             </tr>
-                        ))
-                    )}
+                        )
+                            : data.length === 0 ? (
+                                <tr>
+                                    <td colSpan={columns.length + 1} className="no-data">
+                                        No hay datos disponibles
+                                    </td>
+                                </tr>
+                            ) : (
+                                data.map((row) => (
+                                    <tr key={row.id}>
+                                        {columns.map((col) => (
+                                            <td key={col.key as string}>{String(row[col.key])}</td>
+                                        ))}
+                                        <td className="actions">
+
+                                            {onEdit && (
+                                                <button
+                                                    className="btn-edit"
+                                                    onClick={() => {
+                                                        if (isEdit && editRowId === row.id) {
+                                                            setIsEdit(false);
+                                                            setEditRowId?.(null);
+                                                            onCancelEdit?.();
+                                                            return;
+                                                        }
+                                                        setIsEdit(true);
+                                                        setEditRowId?.(row.id);
+                                                        onEdit(row);
+                                                    }}
+                                                    disabled={isEdit && editRowId !== row.id}
+                                                >
+                                                    {editRowId === row.id && isEdit ? (
+                                                        <Check size={16} />
+                                                    ) : (
+                                                        <Pencil size={16} />
+                                                    )}
+                                                </button>
+                                            )}
+                                            {onDelete && (
+                                                <button
+                                                    className="btn-delete"
+                                                    onClick={() => onDelete(row)}
+                                                >
+                                                    <Trash2 size={16} />
+                                                </button>
+                                            )}
+                                        </td>
+                                    </tr>
+                                ))
+                            )}
                 </tbody>
             </table>
         </div>

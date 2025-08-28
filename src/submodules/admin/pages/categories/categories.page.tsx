@@ -7,23 +7,14 @@ import './categories.page.scss';
 export const Categories = () => {
 
   const {
-    handleCategory,
     categories,
+    loading,
+    handleCategory,
     onDeleteCategoryById,
-    setEditCategory,
-    editCategory,
-    isEdit,
-    setIsEdit,
-    categoryRowId,
-    setCategoryRowId,
-    categoryToDelete,
-    setCategoryToDelete,
-    loadingDelete,
-    setLoadingDelete,
-    successDelete,
-    setSuccessDelete,
-    errorDelete,
-    setErrorDelete
+    editing,
+    setEditing,
+    deleteState,
+    resetDeleteState
   } = useCategories();
 
   return (
@@ -32,9 +23,9 @@ export const Categories = () => {
         <Text className='categories__title' component='h2' text='categorias' />
         <FormBuilder
           className='categories__form'
-          submitText={isEdit ? 'Actualizar Categoria' : 'Agregar Categoria'}
+          submitText={editing.isEditing ? 'Actualizar Categoria' : 'Agregar Categoria'}
           onSubmit={handleCategory}
-          initialData={editCategory || {}}
+          initialData={editing.category || {}}
           fields={[
             { name: "name", label: "Nombre", type: "text", required: true, placeholder: "Ej: Sillas" },
             { name: "iconClass", label: "Icono", type: "text", placeholder: "fas fa-chair" },
@@ -46,43 +37,48 @@ export const Categories = () => {
           columns={[
             { key: "name", header: "Nombre" }
           ]}
-          isEdit={isEdit}
-          setIsEdit={setIsEdit}
-          editRowId={categoryRowId}
-          setEditRowId={setCategoryRowId}
-          onEdit={(row) => setEditCategory(row)}
-          onCancelEdit={() => setEditCategory(undefined)}
-          onDelete={(row) => setCategoryToDelete(row)}
+          isLoading={loading}
+          isEdit={editing.isEditing}
+          setIsEdit={(value: any) =>
+            setEditing({
+              isEditing: value,
+              category: value ? editing.category : undefined,
+            })
+          }
+          editRowId={editing.category?.id ?? null}
+          setEditRowId={(id) => {
+            if (!id) {
+              setEditing({ isEditing: false, category: undefined });
+            }
+          }}
+          onEdit={(row) => setEditing({ isEditing: true, category: row })}
+          onCancelEdit={() => setEditing({ isEditing: false, category: undefined })}
+          onDelete={(row) => setEditing({ ...editing, category: row })}
         />
-        {categoryToDelete && (
+        {editing.category && !editing.isEditing && (
           <ConfirmModal
             title="Eliminar"
-            message={`¿Seguro que deseas eliminar "${categoryToDelete.name}"?`}
+            message={`¿Seguro que deseas eliminar "${editing.category.name}"?`}
             onCancel={() => {
-              if (!loadingDelete) {
-                setErrorDelete(null);
-                setCategoryToDelete(null);
+              if (!deleteState.loading) {
+                resetDeleteState();
+                setEditing({ ...editing, category: undefined });
               }
             }}
-            loading={loadingDelete}
-            success={successDelete}
-            error={errorDelete}
+            loading={deleteState.loading}
+            success={deleteState.success}
+            error={deleteState.error}
             onConfirm={async () => {
-              setLoadingDelete(true);
-              setErrorDelete(null);
-              onDeleteCategoryById(categoryToDelete)
-                .then(() => {
-                  setLoadingDelete(false);
-                  setSuccessDelete(true);
-                  setTimeout(() => {
-                    setSuccessDelete(false);
-                    setCategoryToDelete(null);
-                  }, 2000);
-                })
-                .catch(() => {
-                  setLoadingDelete(false);
-                  setCategoryToDelete(null);
-                })
+              try {
+                await onDeleteCategoryById(editing.category!);
+                setTimeout(() => {
+                  resetDeleteState();
+                  setEditing({ ...editing, category: undefined });
+                }, 2000);
+
+              } catch {
+
+              }
             }}
           />
         )}

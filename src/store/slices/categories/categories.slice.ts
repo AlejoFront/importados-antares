@@ -14,7 +14,7 @@ const categoriesSlice = createSlice({
         addCategoryReducer(state, action: PayloadAction<ICategory>) {
             state.push(action.payload);
         },
-        updateCategoryByIdReducer(state, action: PayloadAction<ICategory & { id: string }>) {
+        updateCategoryByIdReducer(state, action: PayloadAction<ICategory>) {
             return state.map((cat) =>
                 cat.id === action.payload.id ? { ...cat, ...action.payload } : cat
             );

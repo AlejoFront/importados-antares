@@ -18,9 +18,7 @@ export const AppRoutes = () => {
 
         onAuthStateChanged(auth, async user => {
             const menu = await getMenu();
-            const categories = await getCategories();
             dispatch(setMenu(menu));
-            dispatch(setCategoriesReducer(categories));
             if (user) {
                 const data = { displayName: user.displayName!, email: user.email!, photoURL: user.photoURL! };
                 if (!!await isExistProfileByUID(user.uid)) {
