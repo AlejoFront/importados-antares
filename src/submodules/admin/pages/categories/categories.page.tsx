@@ -1,7 +1,7 @@
 import { useCategories } from 'submodules/admin/hooks';
 import { FormBuilder, Table, Text, ConfirmModal } from 'shared/components';
 import { Layout } from 'shared/components/templates';
-import { ICategory } from 'shared/db/model'
+import { Category } from 'core/domain/entities';
 
 import './categories.page.scss';
 export const Categories = () => {
@@ -33,7 +33,7 @@ export const Categories = () => {
         />
         <Table
           className='categories__table'
-          data={categories as (ICategory & { id: string })[]}
+          data={categories as (Category & { id: string })[]}
           columns={[
             { key: "name", header: "Nombre" }
           ]}

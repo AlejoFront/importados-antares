@@ -6,10 +6,12 @@
 .custom-table {
     width: 100%;
     border-collapse: collapse;
-    background-color: #000; // fondo negro
+    background-color: #000;
     color: #fff;
+    font-size: 0.95rem;
     border-radius: 10px;
     overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
 
     th,
     td {
@@ -88,6 +90,28 @@
             &:hover {
                 background-color: #dc2626;
             }
+        }
+    }
+
+    .expand {
+        &-td {
+            display: flex;
+        }
+
+        &-btn {
+            border: none;
+            background: none;
+            cursor: pointer;
+            padding: 0.2rem;
+            color: #FFF;
+        }
+    }
+
+    .subitems {
+        &__ul {}
+
+        &__li {
+            list-style: none;
         }
     }
 }

@@ -1,8 +1,17 @@
-import { getFirestore, collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc } from "firebase/firestore";
 import { Category } from 'core/domain/entities';
-import { db } from 'config/firebase'
+import { CategoryRepository } from 'core/domain/repositories';
+import { db } from 'config/firebase';
+import {
+    collection,
+    doc,
+    getDoc,
+    getDocs,
+    setDoc,
+    updateDoc,
+    deleteDoc
+} from 'firebase/firestore';
 
-export class CategoryFirebaseDatasource {
+export class CategoryFirebaseDatasource implements CategoryRepository {
     private menuId = 'cuZEO5B47BU1em5UOz6o';
     private collectionRef = collection(db, 'categories');
 

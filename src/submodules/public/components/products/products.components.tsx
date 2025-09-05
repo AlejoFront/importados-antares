@@ -21,8 +21,8 @@ export const Products = () => {
 
                         <section className='color__container'>
                             {
-                                product.colors.map((color) => (
-                                    <Text component='span' className='color__item' style={{ background: color }} />
+                                product.colors.map((color, index) => (
+                                    <Text key={index} component='span' className='color__item' style={{ background: color }} />
                                 ))
                             }
                         </section>

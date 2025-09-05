@@ -1,20 +1,20 @@
 import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { RootState } from 'store';
-import { IProduct } from 'shared/db/model'
+import { Product } from 'core/domain/entities'
 
-const initialStateProducts: IProduct[] = []
+const initialStateProducts: Product[] = []
 
 const productsSlice = createSlice({
     name: 'Products',
     initialState: initialStateProducts,
     reducers: {
-        setProductsReducer(state, action: PayloadAction<IProduct[]>) {
+        setProductsReducer(state, action: PayloadAction<Product[]>) {
             return action.payload;
         },
-        addProductReducer(state, action: PayloadAction<IProduct>) {
+        addProductReducer(state, action: PayloadAction<Product>) {
             state.push(action.payload);
         },
-        updateProductByIdReducer(state, action: PayloadAction<IProduct & { id: string }>) {
+        updateProductByIdReducer(state, action: PayloadAction<Product>) {
             return state.map((prod) =>
                 prod.id === action.payload.id ? { ...prod, ...action.payload } : prod
             );

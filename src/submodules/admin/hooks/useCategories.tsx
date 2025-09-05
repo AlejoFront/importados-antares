@@ -38,11 +38,16 @@ export const useCategories = () => {
     const repo = useMemo(() => new CategoryRepositoryImpl(new CategoryFirebaseDatasource()), []);
 
     useEffect(() => {
-        const getCategories = new GetCategories(repo);
-        getCategories.execute()
-            .then((data) => dispatch(setCategoriesReducer(data)))
-            .finally(() => setLoading(false));
-    }, []);
+        if (!categories || categories.length === 0) {
+            setLoading(true);
+            const getCategories = new GetCategories(repo);
+            getCategories.execute()
+                .then((data) => dispatch(setCategoriesReducer(data)))
+                .finally(() => setLoading(false));
+            return;
+        }
+        setLoading(false);
+    }, [dispatch, repo]);
 
     const handleCategory = useCallback(async (data: Category) => {
         const normalizedData = {

@@ -1,0 +1,48 @@
+.private-dashboard {
+    height: calc(100vh - 5rem);
+    padding: 2rem 3rem;
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #000;
+        border-radius: 10px;
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #000, #333);
+        transform: scaleX(1.4);
+    }
+
+    &__title {
+        margin-bottom: 1rem;
+        font-weight: 500;
+        font-size: 1.5rem;
+    }
+
+
+    &__cards {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        column-gap: 1.5rem;
+        row-gap: 1rem;
+
+        .stat-card {
+            width: 45%;
+        }
+    }
+}

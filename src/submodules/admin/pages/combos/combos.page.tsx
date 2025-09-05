@@ -1,105 +1,117 @@
-import React from 'react'
+import { useCombos } from 'submodules/admin/hooks';
+import { FormBuilder, Table, Text, ConfirmModal } from 'shared/components';
+import { Layout } from 'shared/components/templates';
+import { Combo } from 'core/domain/entities';
 
-const Combos = () => {
+import './combos.page.scss';
+export const Combos = () => {
+
+  const {
+    combos,
+    products,
+    loading,
+    handleCombo,
+    editing,
+    setEditing,
+    onDeleteComboById,
+    deleteState,
+    resetDeleteState,
+  } = useCombos();
+
   return (
-    <div>Combos</div>
-  )
-}
+    <Layout headerTitle='Antares'>
+      <div className="private-combos">
+        <Text className='private-combos__title' component='h2' text='Combos / Promociones' />
+        <FormBuilder
+          className='private-combos__form'
+          submitText={editing.isEditing ? 'Actualizar Producto' : 'Agregar Producto'}
+          onSubmit={handleCombo}
+          initialData={editing.product || {}}
+          fields={[
+            { name: 'name', label: 'Nombre del combo', type: 'text', placeholder: 'Ej: Combo mesa con sillas', required: true },
+            { name: "totalPrice", label: "Precio", type: "number", required: true, placeholder: "$ 000.000", maskCurrency: true },
+            {
+              name: 'products',
+              label: 'Productos incluidos',
+              type: 'array',
+              itemFields: [
+                {
+                  name: 'id', label: 'Producto', type: 'select', required: true, placeholder: 'Ej: Sillas',
+                  options: products.map(p => ({ label: p.name, value: p.id! })), isMulti: false,
+                },
+                {
+                  name: 'quantity',
+                  label: 'Cantidad',
+                  type: 'number',
+                  placeholder: 'Ej: 12',
+                  required: true,
+                }
+              ]
+            }
+          ]}
+        />
+        <Table
+          className='private-combos__table'
+          data={combos as (Combo & { id: string })[]}
+          columns={[
+            { key: 'name', header: 'Nombre' },
+            { key: 'totalPrice', header: 'Precio', isCurrency: true },
+          ]}
+          subKey='products'
+          subColumns={[
+            { key: "product.name", label: "Producto" },
+            { key: "quantity", label: "Cantidad" },
+            { key: "product.inventory", label: "Disponibles" },
+            { key: "product.colors", label: "Colors" },
+          ]}
+          isLoading={loading}
+          isEdit={editing.isEditing}
+          setIsEdit={(value: any) =>
+            setEditing({
+              isEditing: value,
+              product: value ? editing.product : undefined,
+            })
+          }
+          editRowId={editing.product?.id ?? null}
+          setEditRowId={(id) => {
+            if (!id) {
+              setEditing({ isEditing: false, product: undefined });
+            }
+          }}
+          onEdit={(row) => setEditing({ isEditing: true, product: row })}
+          onCancelEdit={() => setEditing({ isEditing: false, product: undefined })}
+          onDelete={(row) => setEditing({ ...editing, product: row })}
+        />
+        {editing.product && !editing.isEditing && (
+          <ConfirmModal
+            title="Eliminar"
+            message={`¿Seguro que deseas eliminar "${editing.product.name}"?`}
+            onCancel={() => {
+              if (!deleteState.loading) {
+                resetDeleteState();
+                setEditing({ ...editing, product: undefined });
+              }
+            }}
+            loading={deleteState.loading}
+            success={deleteState.success}
+            error={deleteState.error}
+            onConfirm={async () => {
+              try {
+                await onDeleteComboById(editing.product!);
+                setTimeout(() => {
+                  resetDeleteState();
+                  setEditing({ ...editing, product: undefined });
+                }, 2000);
 
-export default Combos
+              } catch {
 
-// import { useCategories } from 'submodules/admin/hooks';
-// import { FormBuilder, Table, Text, ConfirmModal } from 'shared/components';
-// import { Layout } from 'shared/components/templates';
-// import { ICategory } from 'shared/db/model'
+              }
+            }}
+          />
+        )}
+      </div>
+    </Layout>
+  );
+};
 
-// import './combos.page.scss';
-// export const Combos = () => {
-
-//   const {
-//     handleCategory,
-//     categories,
-//     onDeleteCategoryById,
-//     currentCategory,
-//     setcurrentCategory,
-//     isEdit,
-//     setIsEdit,
-//     categoryRowId,
-//     setCategoryRowId,
-//     categoryToDelete,
-//     setCategoryToDelete,
-//     loadingDelete,
-//     setLoadingDelete,
-//     successDelete,
-//     setSuccessDelete,
-//     errorDelete,
-//     setErrorDelete
-//   } = useCategories();
-
-//   return (
-//     <Layout headerTitle='Antares'>
-//       <div className="combos">
-//         <Text className='combos__title' component='h2' text='Combos' />
-//         <FormBuilder
-//           className='combos__form'
-//           submitText={isEdit ? 'Actualizar Categoria' : 'Agregar Categoria'}
-//           onSubmit={handleCategory}
-//           initialData={currentCategory || {}}
-//           fields={[
-//             { name: "name", label: "Nombre", type: "text", required: true, placeholder: "Ej: Sillas" },
-//             { name: "iconClass", label: "Icono", type: "text", placeholder: "fas fa-chair" },
-//           ]}
-//         />
-//         <Table
-//           className='combos__table'
-//           data={categories as (ICategory & { id: string })[]}
-//           columns={[
-//             { key: "name", header: "Nombre" }
-//           ]}
-//           isLoading={false}
-//           isEdit={isEdit}
-//           setIsEdit={setIsEdit}
-//           editRowId={categoryRowId}
-//           setEditRowId={setCategoryRowId}
-//           onEdit={(row) => setcurrentCategory(row)}
-//           onCancelEdit={() => setcurrentCategory(undefined)}
-//           onDelete={(row) => setCategoryToDelete(row)}
-//         />
-//         {categoryToDelete && (
-//           <ConfirmModal
-//             title="Eliminar"
-//             message={`¿Seguro que deseas eliminar "${categoryToDelete.name}"?`}
-//             onCancel={() => {
-//               if (!loadingDelete) {
-//                 setErrorDelete(null);
-//                 setCategoryToDelete(null);
-//               }
-//             }}
-//             loading={loadingDelete}
-//             success={successDelete}
-//             error={errorDelete}
-//             onConfirm={async () => {
-//               setLoadingDelete(true);
-//               setErrorDelete(null);
-//               onDeleteCategoryById(categoryToDelete)
-//                 .then(() => {
-//                   setLoadingDelete(false);
-//                   setSuccessDelete(true);
-//                   setTimeout(() => {
-//                     setSuccessDelete(false);
-//                     setCategoryToDelete(null);
-//                   }, 2000);
-//                 })
-//                 .catch(() => {
-//                   setLoadingDelete(false);
-//                   setCategoryToDelete(null);
-//                 })
-//             }}
-//           />
-//         )}
-//       </div>
-//     </Layout>
-//   );
-// };
-
-// export default Combos;
+export default Combos;

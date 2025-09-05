@@ -24,6 +24,7 @@
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         display: flex;
         justify-content: center;
+        z-index: 10;
 
         &__figure {
             display: flex;
@@ -47,7 +48,11 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding-top: 1rem;
+        padding-block: 1rem;
+
+        &--last_child {
+            margin-top: auto;
+        }
     }
 
     &__dashboard {

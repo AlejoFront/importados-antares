@@ -4,6 +4,7 @@
     display: grid;
     grid-template-areas: 'title title' 'form table';
     grid-template-columns: 450px 1fr;
+    grid-template-rows: 3rem 1fr;
     overflow-y: auto;
     /* el scroll vive aquí */
     scrollbar-width: thin;
@@ -68,6 +69,8 @@
     /* Fondo oscuro */
     color: #fff;
     /* Texto blanco */
+    display: flex;
+    flex-direction: column;
 }
 
 .form-builder .ql-editor {

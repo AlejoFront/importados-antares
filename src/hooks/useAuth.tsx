@@ -1,44 +1,71 @@
-import { useState, useEffect } from 'react';
-import { auth } from 'config';
+import { useEffect, useState, useMemo, useCallback } from 'react';
+import { IUser } from 'core/domain/entities/auth';
+import { AuthRepositoryImpl } from 'core/data/repositories/auth.repository.imp';
+import { AuthFirebaseDatasource } from 'core/data/datasources/remote/auth.firebase.datasource';
 import {
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-} from 'firebase/auth';
-import { createUserByUID, isExistProfileByUID } from 'shared/db';
+  GetStateSession,
+  CreateSession,
+  DeleteSession
+} from 'core/domain/usecases';
 
-const provider = new GoogleAuthProvider();
+import { useAppSelector, useAppDispatch } from 'store/hooks';
+import { selectAuthInfo, setAuth, setMenu } from 'store/slices';
 
-export const useAuth = (navigate: any) => {
-  const [isLoading, setIsLoading] = useState(false);
 
-  const loginWithGoogle = async () => {
-    setIsLoading(true);
-    try {
-      const { user } = await signInWithPopup(auth, provider);
-      if (!(await isExistProfileByUID(user.uid))) {
-        const data = {
-          displayName: user.displayName || "",
-          email: user.email || "",
-          photoURL: user.photoURL || "",
-        };
-        await createUserByUID(data, user.uid);
-      }
-    } catch (e) {
-      console.log(e);
-    } finally {
-      setIsLoading(false);
-    }
-  };
-
+export const useAuth = (options?: { init?: boolean, navigate?: (path: string) => void }) => {
+  const { init = true, navigate } = options || {};
+  const dispatch = useAppDispatch();
+  const { isAuthenticated, isLoading } = useAppSelector(selectAuthInfo);
+  // Repository
+  const repo = useMemo(() => new AuthRepositoryImpl(new AuthFirebaseDatasource()), []);
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user) {
-        navigate("/");
-      }
-    });
-    return () => unsubscribe();
-  }, [navigate]);
+    if (!init) return;
+    dispatch(setAuth({ isAuthenticated: false, isLoading: true }));
+    const getState = new GetStateSession(repo);
 
-  return { isLoading, setIsLoading, loginWithGoogle };
+    getState.execute()
+      .then((user) => {
+        if (user) {
+          dispatch(setAuth({ isAuthenticated: true, isLoading: false }));
+          return;
+        }
+        dispatch(setAuth({ isAuthenticated: false, isLoading: false }));
+      })
+      .catch(() => {
+        dispatch(setAuth({ isAuthenticated: false, isLoading: false }));
+      });
+    return () => { };
+  }, [dispatch, repo, init]);
+
+  const createSession = useCallback(async (data: IUser): Promise<void> => {
+    dispatch(setAuth({ isAuthenticated: false, isLoading: false }));
+    const create = new CreateSession(repo);
+    try {
+      await create.execute(data);
+      dispatch(setAuth({ isAuthenticated: true, isLoading: false }));
+    } catch (err: any) {
+      dispatch(setAuth({ isAuthenticated: false, isLoading: false }));
+      throw new Error(err.message || "Error al iniciar sesión");
+    }
+  }, [dispatch, repo]);
+
+  const deleteSession = useCallback(async () => {
+    const delelteSession = new DeleteSession(repo);
+
+    try {
+      await delelteSession.execute();
+      dispatch(setAuth({ isAuthenticated: false, isLoading: false }));
+      navigate?.('/auth/login');
+    } catch (err) {
+
+      throw err;
+    }
+  }, [dispatch, repo, navigate]);
+
+  return {
+    isAuthenticated,
+    isLoading,
+    createSession,
+    deleteSession,
+  };
 };

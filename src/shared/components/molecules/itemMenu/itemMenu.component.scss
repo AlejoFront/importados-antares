@@ -48,6 +48,7 @@
     }
 
     &:hover .item-menu__label--sm {
+        z-index: 10;
         cursor: pointer;
         left: 4rem;
         opacity: 1;

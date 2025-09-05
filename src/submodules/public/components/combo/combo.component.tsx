@@ -5,17 +5,12 @@ interface ICombo {
     image: any[]
 }
 
-// {
-//     src: string;
-//     name: string;
-//     price: string;
-// }
 export const Combo: FC<ICombo> = ({ image }) => {
     return (
 
         <div className='combo' >
-            {image.slice(0, 4).map((image) => (
-                <section className='combo__item'>
+            {image.slice(0, 4).map((image, index) => (
+                <section className='combo__item' key={index}>
                     <Image
                         src={image}
                         alt={image}

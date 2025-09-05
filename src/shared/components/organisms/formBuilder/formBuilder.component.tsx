@@ -18,7 +18,8 @@ type FieldType =
     | 'color'
     | 'file'
     | 'select'
-    | 'richtext';
+    | 'richtext'
+    | 'array';
 
 interface IField {
     name: string;
@@ -30,6 +31,7 @@ interface IField {
     multiple?: boolean;
     maskCurrency?: boolean;
     isMulti?: boolean;
+    itemFields?: IField[];
 }
 
 interface IFormBuilderProps<T extends Record<string, any>> {
@@ -82,7 +84,6 @@ export const FormBuilder = <T extends Record<string, any>>({
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
-
         // Validación y setError solo aquí
         for (let field of fields) {
             if (field.required && !formData[field.name as keyof T]) {
@@ -99,9 +100,8 @@ export const FormBuilder = <T extends Record<string, any>>({
             await onSubmit(formData as T);
             setFormData({});
             setSuccess("✅ Se guardo con exito");
-        } catch (err) {
-            setError("❌ Hubo un error al guardar");
-            console.log(err)
+        } catch (err: any) {
+            setError(err.message || "❌ Hubo un error al guardar");
         } finally {
             setLoading(false);
             setTimeout(() => {
@@ -125,6 +125,7 @@ export const FormBuilder = <T extends Record<string, any>>({
 
                     {field.type === "select" && field.isMulti ? (
                         <Select
+                            menuPortalTarget={document.body}
                             isMulti
                             styles={selectCustomStyles}
                             name={field.name}
@@ -148,6 +149,7 @@ export const FormBuilder = <T extends Record<string, any>>({
                     ) : field.type === "select" ? (
                         field.multiple ? (
                             <Select
+                                menuPortalTarget={document.body}
                                 isMulti
                                 styles={selectCustomStyles}
                                 name={field.name}
@@ -162,6 +164,7 @@ export const FormBuilder = <T extends Record<string, any>>({
                             />
                         ) : (
                             <Select
+                                menuPortalTarget={document.body}
                                 name={field.name}
                                 options={field.options}
                                 value={field.options?.find(opt =>
@@ -194,6 +197,7 @@ export const FormBuilder = <T extends Record<string, any>>({
                             onChange={(content) =>
                                 setFormData((prev) => ({ ...prev, [field.name]: content }))
                             }
+                            tabIndex={0}
                         />
                     ) : field.type === "color" && field.multiple ? (
                         <>
@@ -290,6 +294,78 @@ export const FormBuilder = <T extends Record<string, any>>({
                                 placeholder={field.placeholder}
                                 className="masked-input"
                             />
+                        ) : field.type === 'array' ? (
+                            <div className="array-field">
+                                {(formData[field.name] as any[] || []).map((item, index) => (
+                                    <div key={index} className="array-item">
+                                        {field.itemFields?.map((subField) => (
+                                            <div className="form-group" key={subField.name}>
+                                                <label>
+                                                    {subField.label}
+                                                </label>
+                                                {subField.type === "select" ? (
+                                                    <Select
+                                                        menuPortalTarget={document.body}
+                                                        styles={selectCustomStyles}
+                                                        name={subField.name}
+                                                        options={subField.options}
+                                                        placeholder={subField.placeholder}
+                                                        value={subField.options?.find(opt => opt.value === item[subField.name])}
+                                                        onChange={(selectedOption) => {
+                                                            const updated = [...(formData[field.name] as any[])];
+                                                            updated[index] = {
+                                                                ...updated[index],
+                                                                [subField.name]: (selectedOption as any).value
+                                                            };
+                                                            setFormData(prev => ({ ...prev, [field.name]: updated }));
+                                                        }}
+                                                    />
+                                                ) : (
+                                                    <input
+                                                        type={subField.type}
+                                                        value={item[subField.name] || ""}
+                                                        placeholder={subField.placeholder}
+                                                        onChange={(e) => {
+                                                            const updated = [...(formData[field.name] as any[])];
+                                                            updated[index] = {
+                                                                ...updated[index],
+                                                                [subField.name]: e.target.value
+                                                            };
+                                                            setFormData(prev => ({ ...prev, [field.name]: updated }));
+                                                        }}
+                                                    />
+                                                )}
+                                            </div>
+                                        ))}
+
+                                        <button
+                                            type="button"
+                                            className="array-btn remove"
+                                            onClick={() => {
+                                                const updated = [...(formData[field.name] as any[])];
+                                                updated.splice(index, 1);
+                                                setFormData(prev => ({ ...prev, [field.name]: updated }));
+                                            }}
+                                        >
+                                            <MinusIcon size={16} />
+                                        </button>
+                                    </div>
+                                ))}
+
+                                <button
+                                    type="button"
+                                    className="array-btn add"
+                                    onClick={() => {
+                                        const current = (formData[field.name] as any[]) || [];
+                                        setFormData(prev => ({
+                                            ...prev,
+                                            [field.name]: [...current, {}]
+                                        }));
+                                    }}
+                                >
+                                    <PlusIcon size={16} /> {field.label}
+                                </button>
+                            </div>
                         ) : (
                             <input
                                 type={field.type}

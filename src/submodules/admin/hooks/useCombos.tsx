@@ -1,67 +1,108 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useMemo, useCallback } from 'react';
+import { Combo } from 'core/domain/entities/combo';
+import { ComboRepositoryImpl } from 'core/data/repositories/combo.repository.impl';
+import { ComboFirebaseDatasource } from 'core/data/datasources/remote/combo.firebase.datasource';
+import {
+    GetCombos,
+    CreateCombo,
+    UpdateCombo,
+    DeleteCombo
+} from 'core/domain/usecases';
 import { useAppSelector, useAppDispatch } from 'store/hooks';
-import { selectCategoriesInfo, addCategoryReducer, updateCategoryByIdReducer, deleteCategoryByIdReducer } from 'store/slices';
-import { ICategory } from 'shared/db/model';
-import { addNewCategory, updateCategoryById, deleteCategoryById } from 'shared/db';
+import {
+    selectCombosInfo,
+    selectProductsInfo,
+    addComboReducer,
+    updateComboByIdReducer,
+    deleteComboByIdReducer,
+    setCombosReducer
+} from 'store/slices';
+import { adaptCombo } from 'store/thunks';
+type DeleteState = {
+    loading: boolean;
+    success: boolean;
+    error: string | null;
+};
 
 export const useCombos = () => {
     const dispatch = useAppDispatch();
-    const [isEdit, setIsEdit] = useState<boolean>(false);
-    const [categoryRowId, setCategoryRowId] = useState<string | number | null>(null);
-    const [categoryToDelete, setCategoryToDelete] = useState<ICategory | null>(null);
-    const [loadingDelete, setLoadingDelete] = useState(false);
-    const [successDelete, setSuccessDelete] = useState(false);
-    const [errorDelete, setErrorDelete] = useState<string | null>(null);
+    const combos = useAppSelector(selectCombosInfo) || [];
+    const products = useAppSelector(selectProductsInfo) || [];
+    // UI States
+    const [loading, setLoading] = useState(true);
+    const [deleteState, setDeleteState] = useState<DeleteState>({
+        loading: false,
+        success: false,
+        error: null,
+    });
 
-    const [editCategory, setEditCategory] = useState<ICategory>();
-    const categories = useAppSelector(selectCategoriesInfo) || [];
+    const [editing, setEditing] = useState<{ isEditing: boolean; product?: Combo }>({
+        isEditing: false,
+        product: undefined,
+    });
 
-    const handleCategory = async (data: ICategory) => {
-        if (isEdit) {
-            await updateCategoryById(data.id!, data)
-            dispatch(updateCategoryByIdReducer({ id: data.id!, ...data }));
-            setIsEdit(false);
-            setEditCategory(undefined);
+    // Repository
+    const repo = useMemo(() => new ComboRepositoryImpl(new ComboFirebaseDatasource()), []);
+
+    // Load combos
+    useEffect(() => {
+        if (!combos || combos.length === 0) {
+            setLoading(true);
+            const getCombos = new GetCombos(repo);
+            getCombos.execute()
+                .then((data) => dispatch(setCombosReducer(data)))
+                .finally(() => setLoading(false));
             return;
         }
-        await onAddCategory(data);
-    };
+        setLoading(false)
+    }, [dispatch, repo]);
 
-    const onAddCategory = async (data: ICategory) => {
-        const { id } = await addNewCategory(data);
-        dispatch(addCategoryReducer({ ...data, id }));
-    }
-
-
-    const onDeleteCategoryById = async (category: ICategory) => {
-        if (!editCategory) {
-            await deleteCategoryById(category.id!);
-            dispatch(deleteCategoryByIdReducer(category.id!));
+    // Create or Update Combo
+    const handleCombo = useCallback(async (data: Combo) => {
+        if (editing.isEditing && editing.product?.id) {
+            const updateCombo = new UpdateCombo(repo);
+            const updated = await updateCombo.execute(editing.product.id, data);
+            dispatch(updateComboByIdReducer(updated));
+            setEditing({ isEditing: false });
             return;
         }
-    }
+        const createCombo = new CreateCombo(repo);
+        const created = await createCombo.execute(data);
+        dispatch(addComboReducer(adaptCombo(created, products)));
+    }, [dispatch, editing, repo]);
+
+    // Delete Combo
+    const onDeleteComboById = useCallback(async (product: Combo) => {
+        if (!product.id) return;
+        setDeleteState({ loading: true, success: false, error: null });
+
+        try {
+            const deleteCombo = new DeleteCombo(repo);
+            await deleteCombo.execute(product.id);
+            dispatch(deleteComboByIdReducer(product.id));
+            setDeleteState({ loading: false, success: true, error: null });
+        } catch (err) {
+            setDeleteState({ loading: false, success: false, error: (err as Error).message });
+        }
+    }, [dispatch, repo]);
+
+    // Reset delete state
+    const resetDeleteState = useCallback(() => {
+        setDeleteState({ loading: false, success: false, error: null });
+    }, []);
 
 
     return {
-        dispatch,
-        categories,
-        handleCategory,
-        editCategory,
-        setEditCategory,
-        deleteCategoryById,
-        setIsEdit,
-        isEdit,
-        onDeleteCategoryById,
-        categoryRowId,
-        setCategoryRowId,
-        categoryToDelete,
-        setCategoryToDelete,
-        loadingDelete,
-        setLoadingDelete,
-        successDelete,
-        setSuccessDelete,
-        errorDelete,
-        setErrorDelete
+        combos,
+        products,
+        loading,
+        editing,
+        setEditing,
+        deleteState,
+        setDeleteState,
+        handleCombo,
+        onDeleteComboById,
+        resetDeleteState
     }
 }
 

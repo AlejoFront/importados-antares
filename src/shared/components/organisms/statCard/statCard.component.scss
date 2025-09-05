@@ -1,0 +1,35 @@
+.stat-card {
+    background: #111;
+    border: 1px solid #222;
+    border-radius: 12px;
+    padding: 1.2rem;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    min-width: 200px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+
+    &:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    &__title {
+        font-size: 0.9rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: #aaa;
+    }
+
+    &__value {
+        font-size: 2rem;
+        font-weight: bold;
+        color: #fff;
+    }
+
+    &__desc {
+        font-size: 0.85rem;
+        color: #bbb;
+    }
+}

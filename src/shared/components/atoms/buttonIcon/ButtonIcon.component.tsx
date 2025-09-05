@@ -11,7 +11,6 @@ type ButtonIconProps = {
 };
 
 export const ButtonIcon: React.FC<ButtonIconProps> = ({ onClick, text, icon, classButton, iIcon }) => {
-  console.log(iIcon)
   return (
     <button className={classButton} onClick={onClick}>
       {

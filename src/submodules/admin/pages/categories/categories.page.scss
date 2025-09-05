@@ -1,8 +1,14 @@
 .categories {
+    height: calc(100vh - 5rem);
     padding: 2rem 3rem;
     display: grid;
     grid-template-areas: 'title title' 'form table';
     grid-template-columns: 300px 1fr;
+    grid-template-rows: 3rem 1fr;
+    overflow-y: auto;
+    /* el scroll vive aquí */
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
 
     &__title {
         grid-area: title;

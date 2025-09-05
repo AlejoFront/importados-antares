@@ -54,8 +54,8 @@ export const ProductPage = () => {
                         <Text className='detail__colors' component='span' text='Colores' />
                         <section className='detail__colors-container'>
                             {
-                                products[0].colors.map((color) => (
-                                    <Text component='span' className='detail__colors__item' style={{ background: color }} />
+                                products[0].colors.map((color, index) => (
+                                    <Text key={index} component='span' className='detail__colors__item' style={{ background: color }} />
                                 ))
                             }
                         </section>

@@ -24,7 +24,6 @@ export const ConfirmModal: FC<ConfirmModalProps> = (
         error = null
     }
 ) => {
-    console.log(loading, success, error);
     return (
         <section className="modal-overlay">
             <article className="modal-content">

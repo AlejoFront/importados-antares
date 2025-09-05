@@ -1,26 +1,27 @@
-import { auth } from "config";
-import { signInWithEmailAndPassword } from "firebase/auth";
-import { useAuth } from "hooks/useAuth";
-import { useNavigate } from "react-router-dom";
-import { Layout } from "shared/components/templates";
-import "./login.page.scss";
+import { useAuth } from 'hooks';
+import { FormBuilder } from 'shared/components';
+import { Layout } from 'shared/components/templates';
+import './login.page.scss';
 
 export const LoginPage = () => {
-  const navigate = useNavigate();
-  const { isLoading, setIsLoading, loginWithGoogle } = useAuth(navigate);
+  const { createSession } = useAuth({ init: false });
 
-  const onLoginWithEmail = (data: { email: string; password: string }) => {
-    setIsLoading(true);
-    signInWithEmailAndPassword(auth, data.email, data.password)
-      .catch((e) => console.log(e))
-      .finally(() => setIsLoading(false));
-  };
-
-  if (isLoading) return <>Cargando.....</>;
 
   return (
-    <Layout headerTitle="login">
-      login
+    <Layout headerTitle="login" isAside={false}>
+      <div className='login'>
+        <h2>Login</h2>
+        <FormBuilder
+          className='login__form'
+          submitText={'Iniciar sesión'}
+          initialData={{}}
+          onSubmit={createSession}
+          fields={[
+            { name: 'email', label: 'Email', type: 'email', placeholder: 'Ej: correo@gmail.com', required: true },
+            { name: 'password', label: 'Password', type: 'password', placeholder: 'Ej:******', required: true },
+          ]}
+        />
+      </div>
     </Layout>
   );
 };

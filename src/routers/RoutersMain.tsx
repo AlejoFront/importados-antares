@@ -1,56 +1,61 @@
-import {FC, Suspense} from 'react';
-import {Routes, Route } from 'react-router-dom';
+import { FC, Suspense, ReactNode } from 'react';
+import { Routes, Route } from 'react-router-dom';
 import { routerList } from './routes';
-import PrivateRoutes from './PrivateRoutes';
-import PublicRoutes from './PublicRoutes';
+import GuardedRoute from './guardedRoute';
 import { PageNotFound } from 'submodules';
-interface IProps {
-    isAthenticated: boolean;
-}
-const RoutersMain: FC<IProps> = ({isAthenticated}) => {  
 
-  if(isAthenticated) {
-    return (
-        <Routes>
-            {
-                routerList.private.map(({to, Component}, index) => {
-                    return <Route 
-                                key={index} 
-                                path={to}
-                                element={
-                                    <PrivateRoutes isAuthenticated={isAthenticated}>
-                                        <Suspense fallback='Cargando pagina...'>
-                                            <Component />
-                                        </Suspense>
-                                    </PrivateRoutes>
-                                } 
-                            />
-                })
-            }
-            <Route path='*' element={<PageNotFound />} />
-        </Routes>
-    )
-  }
-  return (
-        <Routes>
-            {
-                routerList.public.map(({to, Component}, index) => {
-                    return <Route 
-                    key={index} 
+interface IProps {
+    isAuthenticated: boolean;
+}
+
+const renderRoutes = (
+    routes: typeof routerList.public | typeof routerList.private | typeof routerList.shared,
+    isAuthenticated: boolean,
+    type: 'public' | 'private' | 'shared'
+) =>
+    routes
+        .filter(r => r.enabled)
+        .map(({ to, Component, isPrivate }, index) => {
+            let redirectTo = '/';
+            if (type === 'public') redirectTo = '/dashboard';
+            if (type === 'private') redirectTo = '/auth/login';
+            if (type === 'shared') redirectTo = '/dashboard';
+            return (
+                <Route
+                    key={`${to}-${index}`}
                     path={to}
                     element={
-                        <PublicRoutes isAuthenticated={isAthenticated}>
-                            <Suspense fallback='Cargando pagina...'>
+                        isPrivate !== undefined ? (
+                            <GuardedRoute
+                                isAuthenticated={isAuthenticated}
+                                requireAuth={isPrivate}
+                                redirectTo={redirectTo}
+                            >
+                                <Suspense fallback="Cargando página...">
+                                    <Component />
+                                </Suspense>
+                            </GuardedRoute>
+                        ) : (
+                            <Suspense fallback="Cargando página...">
                                 <Component />
                             </Suspense>
-                        </PublicRoutes>
-                    } 
+                        )
+                    }
                 />
-                })
-            }
-            <Route path='*' element={<PageNotFound />} />
-        </Routes>
-  )
-}
+            )
+        });
 
-export default RoutersMain
+const RoutersMain: FC<IProps> = ({ isAuthenticated }) => {
+    return (
+        <Routes>
+            {isAuthenticated
+                ? renderRoutes(routerList.private, isAuthenticated, 'private')
+                : renderRoutes(routerList.public, isAuthenticated, 'public')}
+            {renderRoutes(routerList.shared, isAuthenticated, 'shared')}
+
+            <Route path="*" element={<PageNotFound />} />
+        </Routes>
+    );
+};
+
+export default RoutersMain;
