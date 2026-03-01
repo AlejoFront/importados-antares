@@ -47,6 +47,7 @@ export const useCategories = () => {
             return;
         }
         setLoading(false);
+        // eslint-disable-next-line
     }, [dispatch, repo]);
 
     const handleCategory = useCallback(async (data: Category) => {

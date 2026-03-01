@@ -36,9 +36,9 @@ export const Products = () => {
             { name: "description", label: "Descripción", type: "richtext", required: true },
             { name: "price", label: "Precio", type: "number", required: true, placeholder: "$ 000.000", maskCurrency: true },
             { name: "inventory", label: "Disponibles", type: "number", required: true, placeholder: "Ej: 2" },
-            // { name: "image_principal", label: "Foto principal", type: "file", required: true },
-            // { name: "image_secundary", label: "Foto segundaria", type: "file", required: true },
-            // { name: "images", label: "Galeria", type: "file", required: false, multiple: true },
+            { name: "principal", label: "Foto principal", type: "file", required: true },
+            { name: "secundary", label: "Foto segundaria", type: "file", required: true },
+            { name: "gallery", label: "Galeria", type: "file", required: false, multiple: true },
             { name: "colors", label: "Colores", type: "color", required: true, multiple: true }
           ]}
         />

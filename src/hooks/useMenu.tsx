@@ -7,7 +7,7 @@ import {
 } from 'core/domain/usecases';
 
 import { useAppSelector, useAppDispatch } from 'store/hooks';
-import { selectMenuInfo, setAuth, setMenu } from 'store/slices';
+import { selectMenuInfo, setMenu } from 'store/slices';
 
 
 export const useMenu = () => {

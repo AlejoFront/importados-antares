@@ -1,4 +1,4 @@
-import { FC, Suspense, ReactNode } from 'react';
+import { FC, Suspense } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { routerList } from './routes';
 import GuardedRoute from './guardedRoute';

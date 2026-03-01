@@ -1,3 +1,9 @@
 # https://www.robotstxt.org/robotstxt.html
 User-agent: *
-Disallow:
+Allow: /
+Disallow: /auth/login
+Disallow: /categories
+Disallow: /combos
+Disallow: /products
+
+Sitemap: https://importados-antares.web.app/sitemap.xml

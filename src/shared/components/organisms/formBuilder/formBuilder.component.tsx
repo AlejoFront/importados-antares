@@ -1,4 +1,6 @@
 import { useState, FormEvent, useEffect } from 'react';
+import { HexColorPicker } from 'react-colorful';
+
 import { MinusIcon, PlusIcon } from 'lucide-react';
 import Select from 'react-select';
 import { NumericFormat } from 'react-number-format';
@@ -6,7 +8,6 @@ import ReactQuill from 'react-quill';
 import { selectCustomStyles } from 'shared/elements'
 import 'react-quill/dist/quill.snow.css';
 import './formBuilder.component.scss';
-
 type FieldType =
     | 'text'
     | 'number'
@@ -203,12 +204,11 @@ export const FormBuilder = <T extends Record<string, any>>({
                         <>
                             {(formData[field.name as keyof T] as string[] | undefined)?.map((color, index) => (
                                 <div key={index} style={{ display: 'flex', alignItems: 'center', marginBottom: 8 }}>
-                                    <input
-                                        type="color"
-                                        value={color}
-                                        onChange={(e) => {
+                                    <HexColorPicker
+                                        color={color}
+                                        onChange={(newColor) => {
                                             const updatedColors = [...(formData[field.name as keyof T] as string[])];
-                                            updatedColors[index] = e.target.value;
+                                            updatedColors[index] = newColor;
                                             setFormData((prev) => ({ ...prev, [field.name]: updatedColors }));
                                         }}
                                     />
@@ -265,14 +265,26 @@ export const FormBuilder = <T extends Record<string, any>>({
                                     Array.isArray(formData[field.name as keyof T]) && (
 
                                         <div className="preview-images">
-                                            {(formData[field.name as keyof T] as File[]).map((file, idx) => (
-                                                <img
-                                                    key={idx}
-                                                    src={URL.createObjectURL(file)}
-                                                    alt={`preview-${idx}`}
-                                                    style={{ width: 100, margin: 5, objectFit: "cover" }}
-                                                />
-                                            ))}
+                                            {(formData[field.name as keyof T] as (File | string)[]).map((file, idx) => {
+                                                let src: string;
+                                                if (file instanceof File) {
+                                                    src = URL.createObjectURL(file);
+                                                } else if (typeof file === "string" && !file.startsWith("http") && !file.startsWith("data:")) {
+                                                    src = `data:image/png;base64,${file}`;
+                                                }
+                                                else {
+                                                    src = file;
+                                                }
+
+                                                return (
+                                                    <img
+                                                        key={idx}
+                                                        src={src}
+                                                        alt={`preview-${idx}`}
+                                                        style={{ width: 100, margin: 5, objectFit: "cover" }}
+                                                    />
+                                                );
+                                            })}
                                         </div>
                                     )}
                             </>

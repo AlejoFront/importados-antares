@@ -17,6 +17,7 @@ import {
     deleteComboByIdReducer,
     setCombosReducer
 } from 'store/slices';
+import { fileToBase64 } from 'shared/utils';
 import { adaptCombo } from 'store/thunks';
 type DeleteState = {
     loading: boolean;
@@ -54,7 +55,8 @@ export const useCombos = () => {
                 .finally(() => setLoading(false));
             return;
         }
-        setLoading(false)
+        setLoading(false);
+        // eslint-disable-next-line
     }, [dispatch, repo]);
 
     // Create or Update Combo
@@ -66,10 +68,27 @@ export const useCombos = () => {
             setEditing({ isEditing: false });
             return;
         }
+        data = await uploadedImages(data);
         const createCombo = new CreateCombo(repo);
         const created = await createCombo.execute(data);
         dispatch(addComboReducer(adaptCombo(created, products)));
+        // eslint-disable-next-line
     }, [dispatch, editing, repo]);
+
+    const uploadedImages = async (data: Combo): Promise<Combo> => {
+        const { gallery } = data;
+        if (gallery && gallery.length > 0) {
+            const uploadedGallery = await Promise.all(
+                gallery
+                    .filter((img) => img instanceof File)
+                    .map((img) => fileToBase64(img as File))
+            );
+            data.gallery = uploadedGallery.map((img) => img);
+        }
+
+        return data;
+
+    }
 
     // Delete Combo
     const onDeleteComboById = useCallback(async (product: Combo) => {

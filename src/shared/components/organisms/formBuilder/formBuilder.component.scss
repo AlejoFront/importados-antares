@@ -252,3 +252,18 @@
         }
     }
 }
+
+@media (max-width: 576px) {
+    .form-builder {
+        max-width: 100%;
+        padding: 16px;
+        border-radius: 8px;
+    }
+}
+
+
+.react-colorful {
+    width: 130px !important;
+    height: 130px !important;
+    margin: 1rem 0 !important;
+}

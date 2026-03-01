@@ -1,1 +1,1 @@
-export * from './useProducts.hook';
+export * from './useProducts';

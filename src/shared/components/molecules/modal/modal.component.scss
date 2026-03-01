@@ -61,3 +61,15 @@
     left: 94%;
     cursor: pointer;
 }
+
+@media (max-width: 576px) {
+  .modal-container, .light-box-content, .light-box-description {
+    max-width: 95vw;
+    width: 95vw;
+  }
+  .icon-right {
+    left: auto;
+    right: 1rem;
+    top: .5rem;
+  }
+}

@@ -2,6 +2,8 @@ import { useEffect, useState, useMemo, useCallback } from 'react';
 import { Product } from 'core/domain/entities/product';
 import { ProductRepositoryImpl } from 'core/data/repositories/product.repository.impl';
 import { ProductFirebaseDatasource } from 'core/data/datasources/remote/product.firebase.datasource';
+
+
 import {
     GetProducts,
     CreateProduct,
@@ -17,6 +19,8 @@ import {
     deleteProductByIdReducer,
     setProductsReducer
 } from 'store/slices';
+
+import { updateImageOrImages } from 'shared/utils/helpers/images';
 
 type DeleteState = {
     loading: boolean;
@@ -55,6 +59,7 @@ export const useProducts = () => {
             return;
         }
         setLoading(false);
+        // eslint-disable-next-line
     }, [dispatch, repo]);
 
     // Create or Update Product
@@ -66,10 +71,30 @@ export const useProducts = () => {
             setEditing({ isEditing: false });
             return;
         }
+        data = await uploadedImages(data);
         const createProduct = new CreateProduct(repo);
         const created = await createProduct.execute(data);
         dispatch(addProductReducer(created));
     }, [dispatch, editing, repo]);
+
+
+    const uploadedImages = async (data: Product): Promise<any> => {
+        const { principal, secundary, gallery } = data;
+        const value = await updateImageOrImages(data);
+
+        if (principal instanceof File) {
+            data.principal = value.principal;
+        }
+        if (secundary instanceof File) {
+            data.secundary = value.secundary;
+        }
+        if (gallery && gallery.length > 0) {
+            data.gallery = value.gallery;
+        }
+
+        return data;
+
+    }
 
     // Delete Product
     const onDeleteProductById = useCallback(async (product: Product) => {

@@ -9,6 +9,7 @@ export class ProductRepositoryImpl implements ProductRepository {
         private local?: ProductLocalDatasource
     ) { }
 
+
     async getProducts(): Promise<Product[]> {
         try {
             const products = await this.remote.getProducts();

@@ -23,7 +23,6 @@ export class ComboFirebaseDatasource implements ComboRepository {
                 (comboData.products || []).map(async (p: any) => {
                     const productRef = doc(db, 'products', p.id);
                     const productSnap = await getDoc(productRef);
-
                     if (productSnap.exists()) {
                         return {
                             ...p,

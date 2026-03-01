@@ -19,3 +19,5 @@ export * from './auth/createSession';
 export * from './auth/deleteSession';
 
 export * from './menu/getMenu';
+
+export * from './images/uploadImage';

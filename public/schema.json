@@ -1,0 +1,58 @@
+{
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "Organization",
+            "name": "Importados Antares",
+            "url": "https://importados-antares.web.app/",
+            "logo": {
+                "@type": "ImageObject",
+                "url": "https://importados-antares.web.app/static/media/logotipo.png"
+            },
+            "description": "Empresa dedicada a la distribución de sillas y fabricación de mobiliario metálico resistente y funcional. Ofrecemos soluciones para oficinas, instituciones educativas, comercios y hogares.",
+            "sameAs": [
+                "https://www.instagram.com/importadosantares?igsh=MWt5cW1xNXhvMGcyNg==",
+                "https://www.facebook.com/share/1CMeXzbH8Q/",
+                "https://www.tiktok.com/@importadosantares?_r=1&_t=ZS-948eaZmveho"
+            ]
+        },
+        {
+            "@type": "LocalBusiness",
+            "name": "Importados Antares",
+            "image": "https://importados-antares.web.app/static/media/logotipo.png",
+            "url": "https://importados-antares.web.app/",
+            "description": "Fabricación de mobiliario metálico y distribución de sillas de alta calidad para oficinas, instituciones, comercios y hogares.",
+            "areaServed": {
+                "@type": "Country",
+                "name": "Colombia"
+            },
+            "priceRange": "$$"
+        },
+        {
+            "@type": "WebSite",
+            "url": "https://importados-antares.web.app/",
+            "name": "Importados Antares",
+            "isPartOf": {
+                "@id": "https://importados-antares.web.app/"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://importados-antares.web.app/about-me",
+            "url": "https://importados-antares.web.app/about-me",
+            "name": "Sobre Nosotros - Importados Antares",
+            "isPartOf": {
+                "@id": "https://importados-antares.web.app/about-me"
+            }
+        },
+        {
+            "@type": "WebPage",
+            "@id": "https://importados-antares.web.app/clients-alliances",
+            "url": "https://importados-antares.web.app/clients-alliances",
+            "name": "Clientes y Alianzas - Importados Antares",
+            "isPartOf": {
+                "@id": "https://importados-antares.web.app/clients-alliances"
+            }
+        }
+    ]
+}

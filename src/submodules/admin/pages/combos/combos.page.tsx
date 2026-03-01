@@ -30,6 +30,7 @@ export const Combos = () => {
           fields={[
             { name: 'name', label: 'Nombre del combo', type: 'text', placeholder: 'Ej: Combo mesa con sillas', required: true },
             { name: "totalPrice", label: "Precio", type: "number", required: true, placeholder: "$ 000.000", maskCurrency: true },
+            { name: "gallery", label: "Galeria", type: "file", required: false, multiple: true },
             {
               name: 'products',
               label: 'Productos incluidos',
@@ -61,7 +62,7 @@ export const Combos = () => {
           subColumns={[
             { key: "product.name", label: "Producto" },
             { key: "quantity", label: "Cantidad" },
-            { key: "product.inventory", label: "Disponibles" },
+            // { key: "product.inventory", label: "Disponibles" },
             { key: "product.colors", label: "Colors" },
           ]}
           isLoading={loading}

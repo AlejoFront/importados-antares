@@ -1,0 +1,119 @@
+.about-company {
+    height: calc(100vh - 3rem);
+    padding: 2rem 5rem;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: #000 transparent;
+
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background: #000;
+        border-radius: 10px;
+        transition: background 0.3s ease, transform 0.3s ease;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #000, #333);
+        transform: scaleX(1.4);
+    }
+
+    &__hero {
+        margin-bottom: 3rem;
+
+        h1 {
+
+            text-align: center;
+            font-size: 2.5rem;
+            color: #222;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #555;
+            line-height: 1.6;
+            text-align: justify;
+        }
+    }
+
+    &__content {
+        display: grid;
+        gap: 2rem;
+        max-width: 1800px;
+        width: 100%;
+
+        @media (min-width: 768px) {
+            grid-template-columns: repeat(3, 1fr);
+        }
+    }
+
+    &__block {
+        background: #fff;
+        border-radius: 12px;
+        padding: 2rem;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease;
+
+        h2 {
+            text-align: center;
+            font-size: 1.4rem;
+            color: #222222;
+            margin-bottom: 1rem;
+        }
+
+        p,
+        li {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 0.5rem;
+            }
+        }
+    }
+}
+
+/* 📱 Tablet */
+@media (max-width: 992px) {
+    .about-company {
+        padding: 1.5rem 2rem;
+
+        &__content {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+}
+
+/* 📱 Móvil */
+@media (max-width: 576px) {
+    .about-company {
+        padding: 1rem;
+
+        &__content {
+            grid-template-columns: 1fr;
+        }
+
+        &__block {
+
+            p,
+            li {
+                text-align: justify;
+            }
+        }
+    }
+}

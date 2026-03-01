@@ -8,3 +8,4 @@ export * from "./item/item.component";
 export * from "./loading/loading.component";
 export * from "./buttonIcon/ButtonIcon.component";
 export * from "./shimmer/shimmer.component";
+export * from './floating-button/floating-button.component'

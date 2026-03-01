@@ -15,3 +15,11 @@
         color: $primary-color-dark !important
     }
 }
+
+
+@media (max-width: 576px) {
+  .item-nav {
+    padding: 12px 0;
+    font-size: 14px;
+  }
+}

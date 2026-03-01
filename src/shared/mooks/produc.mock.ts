@@ -7,7 +7,7 @@ export const productsMock = [
         },
         type: 'Silla Exterior',
         name: 'Venecia Beige',
-        description: '',
+        description: 'xxxxxxxxxxxxxxxxxxxxxxxxx',
         isNew: false,
         discount: '',
         colors: ['red', 'blue', 'orange', 'green'],

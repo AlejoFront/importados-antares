@@ -6,6 +6,8 @@ import { Navigate } from 'react-router-dom';
 // Lazy imports
 const LazyPublicHome = lazy(() => import('submodules/public/pages/home/home.page'));
 const LazyPublicProduct = lazy(() => import('submodules/public/pages/product/product.page'));
+const LazyPublicAboutMe = lazy(() => import('submodules/public/pages/about-me/about-me.page'));
+const LazyPublicClientsAlliances = lazy(() => import('submodules/public/pages/clients-alliances/clients-alliances.page'));
 const LazyPublicLogin = lazy(() => import('submodules/auth/pages/login/login.page'));
 
 const LazyPrivateHome = lazy(() => import('submodules/admin/pages/home/homePrivate.page'));
@@ -18,6 +20,8 @@ export const routerList: IRouterList = {
         { enabled: true, to: '/', path: '/', Component: LazyPublicHome, isPrivate: false },
         { enabled: true, to: '/auth/login', path: 'auth/login', Component: LazyPublicLogin, isPrivate: false },
         { enabled: true, to: '/product/:id', path: 'product/:id', Component: LazyPublicProduct, isPrivate: false },
+        { enabled: true, to: '/about-me', path: 'about-me', Component: LazyPublicAboutMe, isPrivate: false },
+        { enabled: true, to: '/clients-alliances', path: 'clients-alliances', Component: LazyPublicClientsAlliances, isPrivate: false },
     ],
     private: [
         { enabled: true, to: '/', path: '/', Component: LazyPrivateHome, isPrivate: true },

@@ -1,4 +1,4 @@
-import { useEffect, useState, useMemo, useCallback } from 'react';
+import { useEffect, useMemo, useCallback } from 'react';
 import { IUser } from 'core/domain/entities/auth';
 import { AuthRepositoryImpl } from 'core/data/repositories/auth.repository.imp';
 import { AuthFirebaseDatasource } from 'core/data/datasources/remote/auth.firebase.datasource';
@@ -9,7 +9,7 @@ import {
 } from 'core/domain/usecases';
 
 import { useAppSelector, useAppDispatch } from 'store/hooks';
-import { selectAuthInfo, setAuth, setMenu } from 'store/slices';
+import { selectAuthInfo, setAuth } from 'store/slices';
 
 
 export const useAuth = (options?: { init?: boolean, navigate?: (path: string) => void }) => {

@@ -1,26 +1,31 @@
 import { FC } from 'react';
+import { formatCurrency } from 'shared/utils';
+import { Combo as ComboEntity } from 'core'
 import { Image, Text } from 'shared/components';
 import './combo.component.scss';
 interface ICombo {
-    image: any[]
+    combos?: ComboEntity[]
 }
 
-export const Combo: FC<ICombo> = ({ image }) => {
+export const Combo: FC<ICombo> = ({ combos }) => {
     return (
 
         <div className='combo' >
-            {image.slice(0, 4).map((image, index) => (
-                <section className='combo__item' key={index}>
-                    <Image
-                        src={image}
-                        alt={image}
-                        classNameFigure='combo__figure'
-                        classNameImg='combo__img'
-                    />
-                    <Text component='span' className='inventory' text={`Unidad`} />
-                    <Text component='span' className='price' text={`$150.000`} />
-                </section>
-            ))}
+            {
+                combos &&
+                combos.map((combo) => (
+                    <section className='combo__item' key={combo.id}>
+                        <Image
+                            src={combo.gallery[0]}
+                            alt={combo.name}
+                            classNameFigure='combo__figure'
+                            classNameImg='combo__img'
+                        />
+                        <Text component='span' className='inventory' text={combo.name} />
+                        <Text component='span' className='price' text={formatCurrency(combo.totalPrice)} />
+                    </section>
+                ))
+            }
         </div>
 
     )

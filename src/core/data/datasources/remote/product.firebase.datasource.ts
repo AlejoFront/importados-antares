@@ -11,6 +11,7 @@ import {
 } from 'firebase/firestore';
 
 export class ProductFirebaseDatasource implements ProductRepository {
+
     private readonly collectionRef = collection(db, 'products');
 
     async getProducts(): Promise<Product[]> {

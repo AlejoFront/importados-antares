@@ -1,9 +1,9 @@
 import { Product, Images } from './product';
-export interface Combo {
+export interface Combo extends Images {
     id?: string;
     name: string;
     products: ComboProduct[];
-    images: Images;
+
     totalPrice: string;
     description?: string;
 }

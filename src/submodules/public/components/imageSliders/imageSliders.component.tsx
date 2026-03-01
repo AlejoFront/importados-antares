@@ -1,12 +1,18 @@
 import { useState, FC } from 'react';
-import { Image, Item } from 'shared/components';
+import { Image } from 'shared/components';
+import { IoIosArrowForward, IoIosArrowBack } from "react-icons/io";
 import './imageSliders.component.scss'
 interface ImageSliderProps {
-    images: string[];
+    images: any[];
 }
 
 export const ImageSliders: FC<ImageSliderProps> = ({ images }) => {
+
     const [currentIndex, setCurrentIndex] = useState(0);
+
+    if (!images || images.length === 0) {
+        return <div className="slider">No hay imágenes</div>;
+    }
 
     const handlePrev = () => {
         setCurrentIndex((prev) => (prev === 0 ? images.length - 1 : prev - 1));
@@ -22,14 +28,14 @@ export const ImageSliders: FC<ImageSliderProps> = ({ images }) => {
     return (
         <div className="slider">
             <section className="slider-main">
-                <Item className="slider-btn left fas fa-arrow-left" handleClick={handlePrev} />
+                <IoIosArrowBack className='slider-btn left' size={15} onClick={handlePrev} />
                 <Image
                     src={images[currentIndex]}
                     alt={`slide-${currentIndex}`}
                     classNameFigure='slider-figure'
                     classNameImg="slider-image"
                 />
-                <Item className="slider-btn right fas fa-arrow-right" handleClick={handleNext} />
+                <IoIosArrowForward className='slider-btn right' size={15} onClick={handleNext} />
             </section>
 
             <span className="slider-indicator">

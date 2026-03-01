@@ -1,4 +1,4 @@
-import { Combo, ComboProduct, Product, ComboRawProduct, ComboInput } from 'core/domain/entities';
+import { Combo, ComboProduct, Product, ComboInput } from 'core/domain/entities';
 
 export const adaptCombo = (combo: ComboInput, products: Product[]): Combo => {
     const productMap = new Map(products.map(p => [p.id, p]));
@@ -27,7 +27,7 @@ export const adaptCombo = (combo: ComboInput, products: Product[]): Combo => {
         name: combo.name,
         totalPrice: combo.totalPrice,
         products: comboProducts,
-        images: { galery: [], principal: [], secundary: [] },
+        gallery: [], principal: [], secundary: [],
         description: combo.description ?? ""
     };
 };

@@ -28,7 +28,7 @@ export const Categories = () => {
           initialData={editing.category || {}}
           fields={[
             { name: "name", label: "Nombre", type: "text", required: true, placeholder: "Ej: Sillas" },
-            { name: "iconClass", label: "Icono", type: "text", placeholder: "fas fa-chair" },
+            // { name: "iconClass", label: "Icono", type: "text", placeholder: "fas fa-chair" },
           ]}
         />
         <Table

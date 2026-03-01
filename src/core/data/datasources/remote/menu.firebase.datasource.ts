@@ -4,11 +4,6 @@ import { db } from 'config/firebase';
 import {
     collection,
     getDocs,
-    getDoc,
-    doc,
-    addDoc,
-    updateDoc,
-    deleteDoc,
 } from 'firebase/firestore';
 
 export class MenuFirebaseDatasource implements MenuRepository {
@@ -24,7 +19,6 @@ export class MenuFirebaseDatasource implements MenuRepository {
                     id: optionDoc.id,
                     ...(optionDoc.data() as Omit<Category, "id">),
                 }));
-
                 return {
                     id: doc.id,
                     ...(doc.data() as Omit<MenuGroup, "id" | "options">),

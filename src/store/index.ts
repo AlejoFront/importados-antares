@@ -1,4 +1,4 @@
-import { AnyAction, configureStore } from '@reduxjs/toolkit';
+import { configureStore } from '@reduxjs/toolkit';
 import Auth from 'store/slices/auth/auth.slice';
 import Menu from 'store/slices/menu/menu.slice';
 import Categories from 'store/slices/categories/categories.slice';

@@ -9,7 +9,7 @@
     cursor: pointer;
 
     &:hover {
-        background-color: #333;
+        background-color: #616161;
         color: #fff;
     }
 
@@ -31,7 +31,7 @@
         white-space: nowrap;
         opacity: 1;
         transition: opacity .3s ease;
-        background: #333;
+        background: #616161;
         color: #fff;
         border-radius: 1rem 0 0 1rem;
 
@@ -43,7 +43,7 @@
             transform: translateY(-50%);
             border-width: 7px;
             border-style: solid;
-            border-color: transparent #333 transparent transparent;
+            border-color: transparent #616161 transparent transparent;
         }
     }
 
@@ -56,6 +56,6 @@
 }
 
 .active {
-    background-color: #333;
+    background-color: #616161;
     color: #fff;
 }

@@ -1,13 +1,10 @@
 import { onAuthStateChanged, User as FirebaseUser, signInWithEmailAndPassword, signOut } from 'firebase/auth';
-import { IAuth, IUser } from 'core/domain/entities';
+import { IUser } from 'core/domain/entities';
 import { AuthRepository } from 'core/domain/repositories';
-import { db } from 'config/firebase';
 import { auth } from 'config';
 
 export class AuthFirebaseDatasource implements AuthRepository {
-    constructor() {
 
-    }
     getStateSession(): Promise<IUser | null> {
         return new Promise((resolve, reject) => {
             try {
