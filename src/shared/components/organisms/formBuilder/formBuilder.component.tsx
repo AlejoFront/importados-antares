@@ -1,13 +1,14 @@
-import { useState, FormEvent, useEffect } from 'react';
+import { useState, FormEvent, useEffect, lazy } from 'react';
 import { HexColorPicker } from 'react-colorful';
 
 import { MinusIcon, PlusIcon } from 'lucide-react';
 import Select from 'react-select';
 import { NumericFormat } from 'react-number-format';
-import ReactQuill from 'react-quill';
+
 import { selectCustomStyles } from 'shared/elements'
 import 'react-quill/dist/quill.snow.css';
 import './formBuilder.component.scss';
+const ReactQuill = lazy(() => import('react-quill'));
 type FieldType =
     | 'text'
     | 'number'

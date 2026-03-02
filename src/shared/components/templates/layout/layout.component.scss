@@ -1,6 +1,6 @@
 .layout {
     &__container {
-        width: 100vw;
+        width: 100%;
         height: 100vh;
         display: grid;
         grid-template-areas: 'header header' 'aside body';
@@ -20,7 +20,7 @@
     &__header {
         background-color: #616161;
         grid-area: header;
-        width: 100vw;
+        width: 100%;
         height: 3rem;
         box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
         display: flex;
@@ -128,18 +128,21 @@
     }
 
     .menu {
-        position: absolute;
+        position: fixed;
         top: 3rem;
-        right: 0;
+        left: 0;
         background: #616161;
         flex-direction: column;
         align-items: flex-start;
-        width: 100%;
+        width: 250px;
         padding: 1rem;
-        display: none;
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        z-index: 100;
+        margin: 0;
 
         &.open {
-            display: flex;
+            transform: translateX(0);
         }
 
         &__item {

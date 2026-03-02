@@ -40,8 +40,9 @@
 
         .img {
             width: 100%;
-            object-fit: contain; // para que la imagen se adapte mejor
+            object-fit: contain;
             border-radius: 5px;
+            aspect-ratio: 2 / 1;
         }
 
         .name,

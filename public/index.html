@@ -1,28 +1,20 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
   <meta charset="utf-8" />
-  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#000000" />
+
+  <title>Importados Antares</title>
+
+  <!-- SEO -->
   <meta name="description"
     content="Empresa dedicada a la distribución de sillas y fabricación de mobiliario metálico resistente y funcional. Soluciones para oficinas, instituciones educativas, comercios y hogares." />
-  <meta name="keywords" content="
-    sillas para oficina,
-    sillas para restaurante,
-    sillas para comedor,
-    mobiliario metálico,
-    fabricación de mobiliario metálico,
-    muebles metálicos Colombia,
-    sillas para instituciones educativas,
-    sillas para comercio,
-    mobiliario para oficinas,
-    muebles resistentes y funcionales
-    " />
+  <meta name="keywords"
+    content="sillas para oficina, sillas para restaurante, sillas para comedor, mobiliario metálico, fabricación de mobiliario metálico, muebles metálicos Colombia, sillas para instituciones educativas, sillas para comercio, mobiliario para oficinas, muebles resistentes y funcionales" />
   <meta name="author" content="Importados Antares" />
   <meta name="robots" content="index, follow" />
-
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -32,16 +24,30 @@
   <meta property="og:url" content="https://importados-antares.web.app/" />
   <meta property="og:image" content="https://importados-antares.web.app/og-image.png" />
 
-  <meta name="language" content="Spanish" />
-  <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
-  <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-  <title>Antares</title>
+  <!-- Favicon -->
+  <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
+
+  <!-- Preconnect SOLO si la imagen LCP viene de este dominio -->
+  <link rel="preconnect" href="https://artificialbyte.cloud" crossorigin />
+
+  <!-- Google Fonts diferido (no bloquea render) -->
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet"
+    media="print" onload="this.media='all'" />
+
+  <!-- CSS no crítico diferido -->
+  <link rel="stylesheet" href="/css/non-critical.css" media="print" onload="this.media='all'" />
+
+  <!-- Schema externo (se mantiene tal cual pediste) -->
   <script type="application/ld+json" src="./schema.json"></script>
+
 </head>
 
 <body>
   <div id="root"></div>
 
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet" />
+  </noscript>
 </body>
 
 </html>

@@ -8,7 +8,7 @@ import { buildMenuByAuthenticated } from 'shared/utils';
 import { useAppSelector } from 'store/hooks';
 import { selectAuthInfo, selectMenuInfo } from 'store/slices';
 import { useAuth } from 'hooks';
-import LogoTipo from 'shared/assets/img/antares_logo.png';
+import LogoTipo from 'shared/assets/img/antares_logo.webp';
 import { Menu } from 'lucide-react';
 import './layout.component.scss';
 
@@ -50,6 +50,9 @@ export const Layout: FC<Props> = ({ children, isAside = true }) => {
           classNameFigure="layout__header__figure"
           classNameImg="layout__header__img"
           alt="antates"
+          width="104"
+          height="40"
+          loading='eager'
         />
 
         {!isAuthenticated && (

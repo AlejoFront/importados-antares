@@ -1,13 +1,19 @@
-import { FC, MouseEventHandler, useMemo } from 'react';
+import { CSSProperties, FC, MouseEventHandler, useMemo } from 'react';
 import './image.component.scss';
 
 interface Props {
     src: string | undefined;
     alt: string;
+    fetchPriority?: "high" | "low" | "auto" | undefined;
     classNameFigure?: string;
     classNameImg?: string;
+    width?: string | number | undefined;
+    height?: string | number | undefined;
     onClick?: MouseEventHandler<HTMLImageElement>;
     type?: 'jpeg' | 'png' | 'gif' | 'webp';
+    style?: CSSProperties;
+    loading?: "eager" | "lazy" | undefined;
+    decoding?: "auto" | "async" | "sync" | undefined
 }
 
 export const Image: FC<Props> = ({
@@ -17,6 +23,12 @@ export const Image: FC<Props> = ({
     classNameFigure,
     onClick,
     type = 'jpeg',
+    fetchPriority,
+    width,
+    height,
+    style,
+    loading,
+    decoding
 }) => {
     const finalSrc = useMemo(() => {
         if (!src) return '';
@@ -43,9 +55,17 @@ export const Image: FC<Props> = ({
                 alt={alt}
                 className={classNameImg}
                 onClick={onClick}
+
+                width={width}
+                height={height}
+                style={style}
+                loading={loading}
+                decoding={decoding}
+                {...({ fetchpriority: fetchPriority } as any)}
             />
         </figure>
     );
 };
+
 
 export default Image;

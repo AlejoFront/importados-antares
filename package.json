@@ -13,10 +13,11 @@
     "@types/react-dom": "^18.0.0",
     "caniuse-lite": "^1.0.30001775",
     "classnames": "^2.5.1",
-    "firebase": "^9.9.0",
+    "core-js": "^3.48.0",
+    "firebase": "^12.10.0",
     "lucide-react": "^0.575.0",
-    "parse": "^6.1.1",
-    "quill": "^2.0.3",
+    "parse": "^8.3.0",
+    "quill": "^2.0.2",
     "react": "^18.2.0",
     "react-colorful": "^5.6.1",
     "react-dom": "^18.2.0",
@@ -35,7 +36,9 @@
   },
   "scripts": {
     "start": "react-scripts start",
+    "optimize:images": "node src/scripts/optimize-images.js",
     "build": "react-scripts build",
+    "build:analyze": "npm run build && source-map-explorer build/static/js/*.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -47,9 +50,13 @@
   },
   "browserslist": {
     "production": [
-      ">0.2%",
+      "last 2 versions",
       "not dead",
-      "not op_mini all"
+      "not IE 11",
+      "Chrome >= 60",
+      "Firefox >= 60",
+      "Safari >= 12",
+      "Edge >= 79"
     ],
     "development": [
       "last 1 chrome version",
@@ -58,7 +65,11 @@
     ]
   },
   "devDependencies": {
+    "@babel/plugin-transform-runtime": "^7.29.0",
+    "@babel/preset-env": "^7.29.0",
+    "@babel/preset-typescript": "^7.28.5",
+    "@types/core-js": "^2.5.8",
     "@types/parse": "^6.1.0",
-    "typescript": "^5.4.5"
+    "typescript": "^5.1.6"
   }
 }

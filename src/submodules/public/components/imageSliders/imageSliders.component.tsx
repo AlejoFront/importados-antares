@@ -34,6 +34,7 @@ export const ImageSliders: FC<ImageSliderProps> = ({ images }) => {
                     alt={`slide-${currentIndex}`}
                     classNameFigure='slider-figure'
                     classNameImg="slider-image"
+                    width='800'
                 />
                 <IoIosArrowForward className='slider-btn right' size={15} onClick={handleNext} />
             </section>
@@ -52,6 +53,8 @@ export const ImageSliders: FC<ImageSliderProps> = ({ images }) => {
                         classNameImg={`thumbnail--img thumbnail ${currentIndex === index ? "active" : ""
                             }`}
                         onClick={() => handleThumbnailClick(index)}
+                        width='800'
+
                     />
                 ))}
             </section>
